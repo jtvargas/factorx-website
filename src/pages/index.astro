@@ -1,0 +1,495 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import HeroPicture from '../components/HeroPicture.astro';
+import Phone from '../components/Phone.astro';
+import Shot from '../components/Shot.astro';
+import { gameImage, hasGameImage } from '../lib/game-images';
+import { betaUrl, site } from '../site';
+
+const base = import.meta.env.BASE_URL;
+const home = new URL(base, Astro.site).href;
+
+const title = 'FactorX — Rocket Factory Game for iPhone & iPad';
+const description =
+  'FactorX is a minimalist rocket factory game for iPhone and iPad. Build boosters, stack rockets on island pads, launch to the Moon and Mars, and climb the leaderboard. Now in beta on TestFlight.';
+
+type Picture = { name: string; alt: string };
+
+const screens: Record<string, Picture & { caption: string }> = {
+  'screen-base-fall': { name: 'screen-base-fall', caption: 'Base · Fall', alt: 'FactorX on iPhone: an island launch base in autumn with a rocket on its pad, ready for contracts' },
+  'screen-countdown': { name: 'screen-countdown', caption: 'Countdown', alt: 'Rocket launch game countdown on iPhone: the pad lit up at T-minus 7.8 seconds during pressurization' },
+  'screen-liftoff': { name: 'screen-liftoff', caption: 'Lift-off', alt: 'A rocket lifting off from its island pad in a cloud of exhaust, with the pad cooldown timer below' },
+  'screen-journey': { name: 'screen-journey', caption: 'Journey', alt: 'A rocket’s journey through space in FactorX, followed live from lift-off to delivery' },
+  'screen-factory': { name: 'screen-factory', caption: 'Factory', alt: 'My Factory screen in the rocket building game: booster, fuel stage and fairing lines with their upgrades' },
+  'screen-contracts': { name: 'screen-contracts', caption: 'Contracts', alt: 'The contracts board in FactorX: six kinds of cargo, from satellites to Mars' },
+  'screen-leaderboard': { name: 'screen-leaderboard', caption: 'Board', alt: 'The FactorX leaderboard: every factory ranked by rockets launched' },
+  'screen-card': { name: 'screen-card', caption: 'Factory card', alt: 'A factory’s card on the leaderboard with its landings, reflights and medals, and a friend request' },
+  'screen-winter': { name: 'screen-winter', caption: 'Winter', alt: 'An island launch base under winter snow in the FactorX space strategy game' },
+  'screen-spring': { name: 'screen-spring', caption: 'Spring', alt: 'An island launch base in spring, with blossom among the trees around the pad' },
+  'screen-night': { name: 'screen-night', caption: 'Night', alt: 'An island launch base at night, its pad lit under the dark sky' },
+  'screen-medals': { name: 'screen-medals', caption: 'Medals', alt: 'The 60 medals of FactorX for missions, landings, cargo and upgrades' },
+};
+
+const renders: Record<string, Picture> = {
+  hall: { name: 'render-hall', alt: 'Inside the rocket factory hall: robots and cranes build boosters, fuel stages and fairings on yellow assembly lines' },
+  moon: { name: 'render-flight-moon', alt: 'A rocket flying from the Earth to the Moon across a field of stars' },
+  mars: { name: 'render-flight-mars', alt: 'A rocket on its long arc from the Earth to Mars' },
+  catch: { name: 'render-catch', alt: 'A reusable booster caught by the arms of the catch tower on an island launch pad' },
+};
+
+type MediaLayout = 'combo' | 'duo' | 'journey' | 'single' | 'solo';
+type Feature = { id: string; eyebrow: string; title: string; line: string; layout: MediaLayout; renders: Picture[]; phones: Picture[]; optional?: boolean };
+
+const featureList: Feature[] = [
+  {
+    id: 'factory',
+    eyebrow: 'Factory',
+    title: 'Build your factory',
+    line: 'Booster, fuel stage, fairing. Upgrade the lines and build faster.',
+    layout: 'combo',
+    renders: [renders.hall],
+    phones: [screens['screen-factory']],
+  },
+  {
+    id: 'launch',
+    eyebrow: 'Launch pad',
+    title: 'Stack and launch',
+    line: 'Drag the sections onto the pad. Count down. Lift off.',
+    layout: 'duo',
+    renders: [],
+    phones: [screens['screen-countdown'], screens['screen-liftoff']],
+  },
+  {
+    id: 'journey',
+    eyebrow: 'Flight',
+    title: 'Follow every journey',
+    line: 'To orbit, the station, high orbit, the Moon and Mars.',
+    layout: 'journey',
+    renders: [renders.moon, renders.mars],
+    phones: [screens['screen-journey']],
+  },
+  {
+    id: 'catch',
+    eyebrow: 'Recovery',
+    title: 'Catch your booster',
+    line: 'Reusable boosters fly home to the tower, ready to fly again.',
+    layout: 'single',
+    renders: [renders.catch],
+    phones: [],
+    optional: true,
+  },
+  {
+    id: 'contracts',
+    eyebrow: 'Contracts',
+    title: 'Deliver contracts',
+    line: 'Six kinds of cargo, from satellites to crates for Mars.',
+    layout: 'solo',
+    renders: [],
+    phones: [screens['screen-contracts']],
+  },
+  {
+    id: 'board',
+    eyebrow: 'Leaderboard',
+    title: 'Climb the board',
+    line: 'Every rocket that completes its mission counts. Add friends. Send challenges.',
+    layout: 'duo',
+    renders: [],
+    phones: [screens['screen-leaderboard'], screens['screen-card']],
+  },
+];
+
+// A row shows the pictures that exist; one with none keeps its first frame, waiting for its picture.
+const features = featureList
+  .map((feature) => {
+    const available = {
+      renders: feature.renders.filter((picture) => hasGameImage(picture.name)),
+      phones: feature.phones.filter((picture) => hasGameImage(picture.name)),
+    };
+    if (feature.optional && available.renders.length + available.phones.length === 0) return undefined;
+    if (available.renders.length + available.phones.length === 0) {
+      return { ...feature, renders: feature.renders.slice(0, 1), phones: feature.renders.length ? [] : feature.phones.slice(0, 1) };
+    }
+    return { ...feature, ...available };
+  })
+  .filter((feature): feature is Feature => feature !== undefined);
+
+const stats = [
+  { value: '3', label: 'Rocket sections' },
+  { value: '6', label: 'Cargo kinds' },
+  { value: '5', label: 'Destinations' },
+  { value: '6', label: 'Islands' },
+  { value: '60', label: 'Medals' },
+  { value: '4', label: 'Seasons' },
+];
+
+const pillars = [
+  { title: 'Minimal', line: 'Three sections. One pad per island. Start the engines.' },
+  { title: 'Easy', line: 'Drag, drop, launch. One practice flight teaches it all.' },
+  { title: 'Competitive', line: 'One board for every factory, ranked by rockets launched.' },
+];
+
+const seasons = [
+  { key: 'spring', label: 'Spring', alt: 'Island rocket base in spring: green trees and pink blossom around the launch tower' },
+  { key: 'summer', label: 'Summer', alt: 'Island rocket base in summer: deep green forest and rivers around the launch tower' },
+  { key: 'fall', label: 'Fall', alt: 'Island rocket base in fall: orange and gold trees around the launch tower' },
+  { key: 'winter', label: 'Winter', alt: 'Island rocket base in winter: snow on the trees and the pad around the launch tower' },
+].filter((season) => hasGameImage(`render-season-${season.key}`));
+const seasonFrames = [screens['screen-night'], screens['screen-winter']].filter((picture) => hasGameImage(picture.name));
+
+const gallery = Object.values(screens).filter((picture) => hasGameImage(picture.name));
+
+const faq = [
+  {
+    q: 'What is FactorX?',
+    a: 'FactorX is a minimalist rocket factory game for iPhone and iPad. Your factory builds the booster, the fuel stage and the fairing; you stack them on an island’s pad, load cargo for a contract and launch: to orbit, the space station, high orbit, the Moon and Mars.',
+  },
+  {
+    q: 'Is FactorX available?',
+    a: 'FactorX is in beta on TestFlight for iPhone and iPad (iOS 26 or later). A public release is on its way.',
+  },
+  {
+    q: 'Which devices does it run on?',
+    a: 'iPhone and iPad with iOS 26 or later.',
+  },
+  {
+    q: 'How does the leaderboard work?',
+    a: 'Every factory is ranked by rockets launched: each rocket that completes its mission counts once. A rocket that explodes on the pad or is lost on its way does not. Add friends to see your own board, and challenge factories behind you.',
+  },
+  {
+    q: 'Do the islands change with the seasons?',
+    a: 'Yes. The islands follow the real seasons and the time of day: blossom in spring, gold in fall, snow in winter, and night when it is night for you.',
+  },
+  {
+    q: 'Does my factory keep working when I close the app?',
+    a: 'Yes. Everything runs on real time: the lines keep building, countdowns finish and rockets fly while you are away, and notifications tell you what happened.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. There is no account: you name your factory, and the name is yours alone; no two factories share one. Your game is kept in your iCloud and on your device, so a reinstall picks up where you left off.',
+  },
+  {
+    q: 'Is my data private?',
+    a: 'Yes. No ads, no analytics, no tracking. The game’s server keeps only what the board needs: your factory’s name, its flights and its friends.',
+    link: { href: `${base}privacy/`, label: 'Read the privacy policy' },
+  },
+];
+
+const screenshotUrls = await Promise.all(
+  gallery.map(async (picture) => {
+    const image = gameImage(picture.name)!;
+    const { src } = await getImage({ src: image, width: 640, format: 'webp', quality: 70 });
+    return new URL(src, Astro.site).href;
+  }),
+);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: 'FactorX',
+    alternateName: 'FactorX: Rocket Factory',
+    description,
+    url: home,
+    image: new URL(`${base}social.jpg`, Astro.site).href,
+    screenshot: screenshotUrls,
+    operatingSystem: 'iOS 26 or later',
+    applicationCategory: 'GameApplication',
+    gamePlatform: ['iPhone', 'iPad'],
+    genre: ['Simulation', 'Strategy'],
+    playMode: 'SinglePlayer',
+    inLanguage: 'en',
+    keywords:
+      'rocket factory game, rocket launch game, rocket building game for iPhone, space factory tycoon, launch rockets to the Moon and Mars, minimalist space strategy game, leaderboard, iOS',
+    author: { '@type': 'Person', name: site.author },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+
+const renderSizes = '(min-width: 960px) 54vw, calc(100vw - 40px)';
+const phoneSizes = '(min-width: 960px) 240px, 40vw';
+---
+<Layout title={title} description={description} schema={schema}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <HeroPicture
+        wide="render-hero"
+        tall="render-hero-tall"
+        tallMedia="(max-aspect-ratio: 1/1)"
+        alt="A rocket lifting off from a launch pad on an autumn island, its exhaust rolling through the trees"
+        class="hero-picture"
+      />
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <p class="badge rise" style="--i: 0"><span class="pulse" aria-hidden="true"></span>Now in beta · TestFlight</p>
+      <h1 id="hero-title" class="hero-title rise" style="--i: 1">
+        <span class="hero-name">FactorX</span>
+        <span class="hero-descriptor">Rocket Factory</span>
+      </h1>
+      <p class="hero-line rise" style="--i: 2">Build rockets. Launch missions. Climb the board.</p>
+      <div class="hero-actions rise" style="--i: 3">
+        {betaUrl && <a class="button button-primary" href={betaUrl}>Join the beta</a>}
+        <a class="button button-ghost" href="#mission">See the mission <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="telemetry hero-platforms rise" style="--i: 4">iPhone · iPad · iOS 26+</p>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><span>Scroll</span></span>
+  </section>
+
+  <section id="mission" class="section mission" aria-labelledby="mission-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">01 · Mission</p>
+        <h2 id="mission-title">Build. Stack. Launch.</h2>
+        <p class="section-line">A minimalist space strategy game: run a rocket factory and launch from island pads to the Moon and Mars.</p>
+      </div>
+      <ul class="stats reveal" aria-label="FactorX in numbers">
+        {stats.map((stat) => (
+          <li>
+            <strong>{stat.value}</strong>
+            <span class="telemetry">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="section features" aria-labelledby="features-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 · Systems</p>
+        <h2 id="features-title">From factory to orbit</h2>
+      </div>
+      <div class="feature-list">
+        {features.map((feature, index) => (
+          <article class:list={['feature', { 'feature-flip': index % 2 === 1 }]} id={feature.id} aria-labelledby={`${feature.id}-title`}>
+            <div class:list={['feature-media', `media-${feature.layout}`, 'reveal']}>
+              {feature.renders.map((picture, order) => (
+                <div class:list={['render', `render-${order + 1}`]}>
+                  <Shot name={picture.name} alt={picture.alt} widths={[640, 960, 1280, 1600]} sizes={renderSizes} />
+                </div>
+              ))}
+              {feature.phones.map((picture, order) => (
+                <Phone
+                  name={picture.name}
+                  alt={picture.alt}
+                  sizes={feature.renders.length ? '(min-width: 960px) 180px, 30vw' : phoneSizes}
+                  class={`phone-${order + 1}`}
+                />
+              ))}
+            </div>
+            <div class="feature-copy reveal">
+              <p class="eyebrow"><span class="feature-index">{String(index + 1).padStart(2, '0')}</span> {feature.eyebrow}</p>
+              <h3 id={`${feature.id}-title`}>{feature.title}</h3>
+              <p>{feature.line}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <ul class="pillars" aria-label="Why FactorX">
+        {pillars.map((pillar, index) => (
+          <li class="reveal" style={`--i: ${index}`}>
+            <h3>{pillar.title}.</h3>
+            <p>{pillar.line}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="seasons" class="section seasons" aria-labelledby="seasons-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 · Seasons</p>
+        <h2 id="seasons-title">Every season. Every hour.</h2>
+        <p class="section-line">The islands follow the real seasons and your own clock, day and night.</p>
+      </div>
+      <div class:list={['seasons-layout', { 'has-frames': seasonFrames.length > 0 }]}>
+        <div class="season-viewer reveal" data-seasons>
+          <div class="season-stage">
+            {seasons.length > 0 ? (
+              seasons.map((season, index) => (
+                <div class:list={['season-slide', { 'is-active': index === 0 }]} data-season={season.key}>
+                  <Shot
+                    name={`render-season-${season.key}`}
+                    alt={season.alt}
+                    widths={[640, 960, 1280, 1600]}
+                    sizes="(min-width: 1120px) 760px, (min-width: 960px) 66vw, calc(100vw - 40px)"
+                  />
+                </div>
+              ))
+            ) : (
+              <div class="season-slide is-active">
+                <Shot name="render-season-spring" alt="" widths={[640]} sizes="100vw" />
+              </div>
+            )}
+          </div>
+          {seasons.length > 1 && (
+            <div class="season-toggles" role="group" aria-label="Choose a season">
+              {seasons.map((season, index) => (
+                <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-season-button={season.key}>
+                  <span>{season.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        {seasonFrames.length > 0 && (
+          <div class="season-frames reveal">
+            {seasonFrames.map((picture) => (
+              <Phone name={picture.name} alt={picture.alt} caption={picture.caption} sizes="(min-width: 960px) 170px, 40vw" />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {gallery.length > 0 && (
+    <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+      <div class="shell gallery-head reveal">
+        <div class="section-head">
+          <p class="eyebrow">04 · Gallery</p>
+          <h2 id="gallery-title">On the pad</h2>
+        </div>
+        <div class="gallery-controls">
+          <button type="button" class="arrow" data-gallery-prev aria-label="Previous screens"><span aria-hidden="true">←</span></button>
+          <button type="button" class="arrow" data-gallery-next aria-label="Next screens"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <ul class="gallery-track" data-gallery tabindex="0" aria-label="FactorX screens on iPhone">
+        {gallery.map((picture) => (
+          <li>
+            <Phone name={picture.name} alt={picture.alt} caption={picture.caption} sizes="(min-width: 960px) 260px, 62vw" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section id="faq" class="section faq" aria-labelledby="faq-title">
+    <div class="shell faq-layout">
+      <div class="section-head reveal">
+        <p class="eyebrow">05 · Briefing</p>
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq-list reveal">
+        {faq.map(({ q, a, link }) => (
+          <details>
+            <summary><span>{q}</span></summary>
+            <p>
+              {a}
+              {link && <Fragment> <a href={link.href}>{link.label}</a>.</Fragment>}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="launch-band" aria-labelledby="launch-title">
+    <div class="launch-media" aria-hidden="true">
+      <Shot name="render-flight-mars" alt="" widths={[960, 1600]} sizes="100vw" />
+    </div>
+    <div class="shell launch-inner reveal">
+      <Shot name="app-icon" alt="The FactorX app icon: a line-drawn rocket on a sunset sky" widths={[96, 192, 288]} sizes="96px" class="launch-icon" />
+      <p class="eyebrow">T-minus 00:00:10</p>
+      <h2 id="launch-title">Ready for launch</h2>
+      <p class="badge"><span class="pulse" aria-hidden="true"></span>Now in beta on TestFlight</p>
+      {betaUrl && <a class="button button-primary" href={betaUrl}>Join the beta</a>}
+      <p class="telemetry">iPhone · iPad · iOS 26 or later</p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Seasons: crossfade on a toggle; slowly advance by themselves until the visitor touches one.
+  const viewer = document.querySelector<HTMLElement>('[data-seasons]');
+  const buttons = viewer ? [...viewer.querySelectorAll<HTMLButtonElement>('[data-season-button]')] : [];
+  if (viewer && buttons.length > 1) {
+    const slides = [...viewer.querySelectorAll<HTMLElement>('[data-season]')];
+    let current = 0;
+    let timer: number | undefined;
+    const show = (index: number) => {
+      current = index;
+      const key = buttons[index].dataset.seasonButton;
+      slides.forEach((slide) => slide.classList.toggle('is-active', slide.dataset.season === key));
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    };
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+      viewer.classList.remove('is-auto');
+    };
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        stop();
+        show(index);
+      }),
+    );
+    // Open on the season it is now (northern hemisphere), as the islands themselves would.
+    const month = new Date().getMonth();
+    const now = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][month];
+    const start = buttons.findIndex((button) => button.dataset.seasonButton === now);
+    show(start === -1 ? 0 : start);
+    if (!reduced) {
+      const advance = () => show((current + 1) % buttons.length);
+      new IntersectionObserver(([entry]) => {
+        if (!viewer.dataset.touched && entry.isIntersecting && timer === undefined) {
+          viewer.classList.add('is-auto');
+          timer = window.setInterval(advance, 5000);
+        } else if (!entry.isIntersecting && timer !== undefined) {
+          stop();
+        }
+      }, { threshold: 0.4 }).observe(viewer);
+      viewer.addEventListener('pointerdown', () => {
+        viewer.dataset.touched = 'true';
+        stop();
+      });
+      viewer.addEventListener('keydown', () => (viewer.dataset.touched = 'true'));
+      buttons.forEach((button) => button.addEventListener('click', () => (viewer.dataset.touched = 'true')));
+    }
+  }
+
+  // Gallery: arrows on desktop, and a mouse can drag the strip as a finger does.
+  const track = document.querySelector<HTMLElement>('[data-gallery]');
+  if (track) {
+    const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 280) * 2;
+    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+    document.querySelector('[data-gallery-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+    document.querySelector('[data-gallery-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+      moved = false;
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('is-dragging');
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (!track.classList.contains('is-dragging')) return;
+      const distance = event.clientX - startX;
+      if (Math.abs(distance) > 4) moved = true;
+      track.scrollLeft = startScroll - distance;
+    });
+    const release = (event: PointerEvent) => {
+      if (!track.classList.contains('is-dragging')) return;
+      track.classList.remove('is-dragging');
+      track.releasePointerCapture(event.pointerId);
+    };
+    track.addEventListener('pointerup', release);
+    track.addEventListener('pointercancel', release);
+    track.addEventListener('click', (event) => moved && event.preventDefault(), true);
+  }
+</script>

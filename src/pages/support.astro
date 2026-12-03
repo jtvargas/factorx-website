@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { betaUrl, site } from '../site';
+
+const base = import.meta.env.BASE_URL;
+---
+<Layout
+  title="FactorX support — beta, notifications, leaderboard help"
+  description="Help for the FactorX rocket factory game on iPhone and iPad: joining the TestFlight beta, notifications, a leaderboard that is not updating, playing offline, and reporting a bug."
+>
+  <article class="prose">
+    <p class="eyebrow">FactorX · Support</p>
+    <h1>Mission support.</h1>
+    <p class="lead">Short answers for the pad. FactorX runs on iPhone and iPad with iOS 26 or later.</p>
+
+    <h2>Joining the beta</h2>
+    {
+      betaUrl ? (
+        <p>
+          FactorX is in beta on TestFlight. Install Apple’s TestFlight app, then open the{' '}
+          <a href={betaUrl}>public beta link</a> on your iPhone or iPad.
+        </p>
+      ) : (
+        <p>FactorX is in beta on TestFlight. A public link will be posted on this website when it opens.</p>
+      )
+    }
+
+    <h2>Notifications</h2>
+    <p>
+      The game tells you what happened while it was closed: a section built, a pad
+      ready, a rocket exploded. Friend requests, challenges and friends who fly past you
+      arrive from the server. If none arrive, check that notifications are allowed
+      for FactorX in the Settings app.
+    </p>
+
+    <h2>The leaderboard isn’t updating</h2>
+    <p>
+      Only rockets that complete their mission count; one that explodes on the pad or
+      is lost on its way does not. Flights are sent to the board when the game is
+      open and connected. Flights flown offline wait in your game and are sent once
+      it reconnects, a few at a time. Start over resets your counts.
+    </p>
+
+    <h2>Playing offline</h2>
+    <p>
+      The game plays without a connection. Naming your factory, the board, friends
+      and challenges need one. After the device restarts, the game needs a connection
+      once to set its clock; until then it shows “Syncing mission time”.
+    </p>
+
+    <h2>Reporting a bug</h2>
+    <p>
+      In the beta, the quickest way is TestFlight’s own feedback: take a screenshot
+      in the game and choose to share it as beta feedback, or use Send Beta Feedback
+      in the TestFlight app. You can also open a{' '}
+      <a href={site.issues}>public issue on the website’s repository</a> with your
+      device, its iOS version, the steps you took and what you expected.
+    </p>
+    <div class="notice">
+      <p>
+        <strong>Issues are public.</strong> Never post personal details such as your
+        real name, email address or phone number. Review screenshots before
+        attaching them.
+      </p>
+    </div>
+    <p>Read <a href={`${base}privacy/`}>what the game keeps and why</a>.</p>
+  </article>
+</Layout>

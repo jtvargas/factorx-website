@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { gameImage, pictureSize } from '../lib/game-images';
+
+interface Props {
+  wide: string;
+  tall: string;
+  alt: string;
+  /** Media query under which the tall picture is shown. */
+  tallMedia: string;
+  class?: string;
+}
+
+const { wide: wideName, tall: tallName, alt, tallMedia, class: className } = Astro.props;
+const wide = gameImage(wideName);
+const tall = gameImage(tallName);
+
+const quality = { avif: 50, webp: 68, jpg: 72 } as const;
+
+async function sources(image: ImageMetadata, widths: number[]) {
+  const fitting = widths.filter((width) => width <= pictureSize(image).width);
+  const [avif, webp, jpg] = await Promise.all(
+    (['avif', 'webp', 'jpg'] as const).map((format) =>
+      getImage({ src: image, widths: fitting, format, quality: quality[format] }),
+    ),
+  );
+  return { avif: avif.srcSet.attribute, webp: webp.srcSet.attribute, jpg };
+}
+
+const main = wide ?? tall;
+const art = wide && tall ? await sources(tall, [640, 960, 1290]) : undefined;
+const fallback = main ? await sources(main, main === wide ? [960, 1440, 1920, 2880] : [640, 960, 1290]) : undefined;
+const size = main ? pictureSize(main) : undefined;
+---
+{
+  main && fallback && (
+    <picture class={className}>
+      {art && <source media={tallMedia} type="image/avif" srcset={art.avif} sizes="100vw" />}
+      {art && <source media={tallMedia} type="image/webp" srcset={art.webp} sizes="100vw" />}
+      <source type="image/avif" srcset={fallback.avif} sizes="100vw" />
+      <source type="image/webp" srcset={fallback.webp} sizes="100vw" />
+      <img
+        src={fallback.jpg.src}
+        srcset={fallback.jpg.srcSet.attribute}
+        sizes="100vw"
+        width={size?.width}
+        height={size?.height}
+        alt={alt}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  )
+}

@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="FactorX privacy policy — no ads, no tracking, no account"
+  description="FactorX privacy policy: no ads, analytics or tracking, and no account. What the rocket factory game keeps on your device, what its server stores for the leaderboard, and how to remove your factory."
+>
+  <article class="prose">
+    <p class="eyebrow">FactorX · Privacy</p>
+    <h1>Privacy, plainly.</h1>
+    <p class="date telemetry">Effective <time datetime="2026-12-02">2 December 2026</time></p>
+    <p class="lead">
+      FactorX shows no ads, has no analytics and does not track you. Nothing about
+      you is sold. There is no account, and the game never asks for your real name,
+      email address, contacts, location, photos, camera or microphone.
+    </p>
+    <p>
+      To run the game, a few services receive a few things. Each is named below,
+      with exactly what it gets.
+    </p>
+
+    <h2>On your device</h2>
+    <p>
+      Your saved game lives on your iPhone or iPad. A copy is kept in your iCloud
+      (iCloud key-value storage, under the Apple Account the device is already
+      signed into) and another in the device’s keychain, so deleting and installing
+      the game again, or playing on another device with the same iCloud, brings it
+      back. The developer cannot read either copy.
+    </p>
+
+    <h2>The FactorX server</h2>
+    <p>
+      The developer operates the game’s server, reached through Cloudflare. It
+      keeps what the leaderboard, friends, challenges and notifications need:
+    </p>
+    <ul>
+      <li>the factory name you choose, and an anonymous factory ID;</li>
+      <li>
+        a hash of your factory’s secret, so a reinstall can recover your factory.
+        The secret itself stays in your saved game;
+      </li>
+      <li>
+        each delivered flight: its journey number, the base it flew from, the kind
+        of cargo, and its lift-off and delivery times;
+      </li>
+      <li>your counts of landings, reflights and medals;</li>
+      <li>your friends and friend requests, and the challenges you send and receive;</li>
+      <li>the notifications kept for your Log, deleted after 90 days;</li>
+      <li>
+        for notifications: the device’s push token, its language, its time zone and
+        the app version;
+      </li>
+      <li>
+        an Apple App Attest key, which proves to the server that requests come from
+        a genuine copy of the app.
+      </li>
+    </ul>
+    <p>
+      Other players see only your factory name and its counts: rockets launched,
+      landings, reflights, medals and your place on the board.
+    </p>
+    <p>
+      <strong>Remove my factory</strong> (in My Factory’s settings) deletes your
+      factory from the server at once, with its flights, friends, friend requests,
+      challenges and notifications, and frees its name for anyone. The install’s
+      App Attest key and push token stay registered, linked to no factory.
+      <strong>Start over</strong> keeps your name and friends and resets your counts.
+    </p>
+
+    <h2>Apple</h2>
+    <p>
+      Apple runs TestFlight and the App Store, under Apple’s own terms and
+      <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. Apple also
+      delivers push notifications, checks the app with App Attest, keeps the iCloud
+      copy of your game and handles any purchase you make. When you test the beta,
+      TestFlight may share with the developer the crash reports and feedback you
+      choose to send, as Apple describes in TestFlight.
+    </p>
+
+    <h2>RevenueCat</h2>
+    <p>
+      RevenueCat runs the in-game store for the developer. The app gives it an
+      anonymous ID, made for the store and not linked to you, to load what the store
+      offers and, if you buy something, the App Store transaction so that it can be
+      delivered to your game. Like any network service it also sees your IP address
+      and basic device details, such as the system version. Nothing else is shared
+      with it. See <a href="https://www.revenuecat.com/privacy/">RevenueCat’s privacy policy</a>.
+    </p>
+
+    <h2>Cloudflare</h2>
+    <p>
+      The game’s clock comes from Cloudflare (time.cloudflare.com), so timers cannot
+      be cheated by changing the device’s date. Cloudflare also sits in front of the
+      game’s server. Like any network service, it sees your IP address to deliver
+      each request. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      FactorX does not knowingly collect personal information from anyone,
+      including children. A factory name must not be a real name.
+    </p>
+
+    <h2>This website and its host</h2>
+    <p>
+      This is a static website. It adds no cookies, analytics, tracking, contact
+      forms, third-party scripts, external fonts or embedded third-party resources.
+      External links load their destination only when you follow them.
+    </p>
+    <p>
+      GitHub Pages hosts this site. GitHub logs and stores visitors’ IP addresses
+      for security, including visits made without signing in. See GitHub’s{' '}
+      <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Pages data-collection disclosure</a>{' '}
+      and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>{' '}
+      for how GitHub handles that information.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      Ask in the <a href={site.issues}>public issues of the website’s repository</a>.
+      Posting is voluntary. Issues are public: anyone can see your post and your
+      public GitHub account information. GitHub operates this service under its own
+      privacy statement linked above.
+    </p>
+    <div class="notice">
+      <p>
+        <strong>Do not post personal information</strong> such as your real name,
+        email address or phone number. Your factory name and a description of the
+        problem are enough.
+      </p>
+    </div>
+
+    <h2>Policy updates</h2>
+    <p>
+      Changes to these practices will be published here with a new effective date.
+      This page describes the game and website as of the date above.
+    </p>
+    <p><a href={`${base}terms/`}>Read the terms of use</a> or <a href={base}>return to FactorX</a>.</p>
+  </article>
+</Layout>

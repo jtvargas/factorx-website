@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import { gameImage, pictureSize } from '../lib/game-images';
+
+interface Props {
+  name: string;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+}
+
+const { name, alt, widths, sizes, loading = 'lazy', fetchpriority, class: className } = Astro.props;
+const image = gameImage(name);
+const fitting = image ? widths.filter((width) => width <= pictureSize(image).width) : [];
+---
+{
+  image ? (
+    <Picture
+      src={image}
+      alt={alt}
+      widths={fitting.length > 0 ? fitting : [pictureSize(image).width]}
+      formats={['avif', 'webp']}
+      quality={60}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+      class={className}
+    />
+  ) : (
+    <span class:list={['shot-pending', className]} aria-hidden="true">
+      <span>FactorX</span>
+    </span>
+  )
+}

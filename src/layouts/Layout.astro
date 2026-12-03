@@ -1,0 +1,120 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Wordmark from '../components/Wordmark.astro';
+import { betaUrl, site } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, schema = [], noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const image = new URL(`${base}social.jpg`, Astro.site).href;
+const imageAlt = 'FactorX, Rocket Factory: a rocket lifting off from an island launch pad in autumn.';
+const current = (page: string) => (path === `${base}${page}` ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="64x64" href={`${base}favicon.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {schema.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry).replace(/</g, '\\u003c')} />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="stars stars-near"></div>
+      <div class="stars stars-mid"></div>
+      <div class="stars stars-far"></div>
+    </div>
+    <div class="scroll-sentinel" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="home-link" href={base} aria-label="FactorX home"><Wordmark /></a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href={`${base}#features`}>Features</a>
+          <a href={`${base}#seasons`}>Seasons</a>
+          <a href={`${base}#faq`}>FAQ</a>
+          {betaUrl && <a class="button button-outline header-cta" href={betaUrl}>Join the beta</a>}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="home-link" href={base} aria-label="FactorX home"><Wordmark descriptor /></a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href={`${base}privacy/`} aria-current={current('privacy/')}>Privacy</a>
+          <a href={`${base}terms/`} aria-current={current('terms/')}>Terms</a>
+          <a href={`${base}support/`} aria-current={current('support/')}>Support</a>
+          <a href={site.source}>Website source</a>
+        </nav>
+        <p class="footer-note">&copy; 2026 FactorX</p>
+      </div>
+    </footer>
+    <script>
+      // The header turns to a dark bar once the page leaves its top; sections rise into view.
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const sentinel = document.querySelector('.scroll-sentinel');
+      if (header && sentinel) {
+        new IntersectionObserver(([entry]) => {
+          header.classList.toggle('is-scrolled', !entry.isIntersecting);
+        }).observe(sentinel);
+      }
+
+      const reveals = document.querySelectorAll('.reveal');
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            // A section passed over at once (an anchor jump) shows too, so it is there on the way back.
+            if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
+            entry.target.classList.add('is-visible');
+            reveal.unobserve(entry.target);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      );
+      reveals.forEach((element) => reveal.observe(element));
+    </script>
+  </body>
+</html>

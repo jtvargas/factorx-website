@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+<Layout
+  title="Lost in orbit — FactorX"
+  description="This page could not be found. Return to FactorX, the rocket factory game for iPhone and iPad."
+  noindex
+>
+  <section class="lost">
+    <div>
+      <div class="orbit" aria-hidden="true"><span class="orbit-craft"></span></div>
+      <h1>Lost in orbit</h1>
+      <p class="eyebrow">404 · Signal lost</p>
+      <p>This page drifted out of range.</p>
+      <p><a class="button button-ghost" href={base}>Return to base</a></p>
+    </div>
+  </section>
+</Layout>

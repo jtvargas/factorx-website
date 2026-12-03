@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="FactorX terms of use — rocket factory game for iPhone and iPad"
+  description="Plain-English terms for the FactorX beta on iPhone and iPad: beta builds, fair play on the leaderboard, factory names, in-game items, and your consumer rights."
+>
+  <article class="prose">
+    <p class="eyebrow">FactorX · Terms</p>
+    <h1>Terms, plainly.</h1>
+    <p class="date telemetry">Effective <time datetime="2026-12-02">2 December 2026</time></p>
+    <p class="lead">
+      These terms cover the FactorX game for iPhone and iPad and this website. Our{' '}
+      <a href={`${base}privacy/`}>privacy policy</a> explains what the game keeps and why.
+    </p>
+
+    <h2>Beta software</h2>
+    <p>
+      FactorX is in beta on TestFlight. Beta builds can change, break or reset your
+      progress, and the leaderboard may be corrected during the beta. Apple’s
+      TestFlight terms also apply to the builds it delivers.
+    </p>
+
+    <h2>Fair play</h2>
+    <p>
+      Play the genuine app, by hand. Cheating, modified apps, automated play, and
+      interfering with the game’s server or other players are not allowed. The
+      developer may remove factories that cheat from the board, or remove them
+      entirely.
+    </p>
+
+    <h2>Factory names</h2>
+    <p>
+      Your factory name is public. It must not be offensive, impersonate someone or
+      be a real name. Names can be refused or removed.
+    </p>
+
+    <h2>In-game items</h2>
+    <p>
+      Coins, upgrades, medals and everything else in the game have no cash value.
+      They cannot be exchanged for money or transferred outside the game.
+    </p>
+
+    <h2>Availability and responsibility</h2>
+    <p>
+      To the extent permitted by law, the game and website are provided “as is” and
+      “as available,” without additional warranties. The developer does not
+      guarantee uninterrupted or error-free play, that the server is always
+      reachable, or that your progress can always be recovered.
+    </p>
+    <p>
+      To the extent permitted by law, the developer is not liable for losses that
+      were not reasonably foreseeable from use of the game or website. This does not
+      exclude or limit liability where doing so would be unlawful.
+    </p>
+    <p>
+      <strong>Your mandatory consumer rights remain intact.</strong> Nothing here
+      excludes statutory guarantees, remedies or other rights that cannot legally be
+      excluded or limited. Those protections take priority over these terms.
+    </p>
+
+    <h2>Changes to these terms</h2>
+    <p>
+      Revised terms will be published here with a new effective date and apply from
+      then on, not to earlier play. Changes cannot remove rights you have under
+      applicable law.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Use the <a href={site.issues}>public issues of the website’s repository</a> for
+      questions about the game, the website or these terms. This is a public channel,
+      not a confidential support service, and no response time is promised.{' '}
+      <strong>Do not include personal information.</strong>
+    </p>
+    <p><a href={`${base}privacy/`}>Read the privacy policy</a> or <a href={base}>return to FactorX</a>.</p>
+  </article>
+</Layout>

@@ -1,0 +1,21 @@
+---
+import Shot from './Shot.astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes: string;
+  caption?: string;
+  class?: string;
+}
+
+const { name, alt, sizes, caption, class: className } = Astro.props;
+---
+<figure class:list={['phone-figure', className]}>
+  <div class="phone">
+    <div class="phone-screen">
+      <Shot name={name} alt={alt} widths={[280, 420, 640, 960]} sizes={sizes} />
+    </div>
+  </div>
+  {caption && <figcaption class="telemetry">{caption}</figcaption>}
+</figure>
