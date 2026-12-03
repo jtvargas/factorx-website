@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://jtvargas.github.io',
-  base: '/factorx-website',
+  site: 'https://factorx.space',
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },

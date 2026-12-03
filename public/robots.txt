@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /factorx-website/
+Allow: /
 
-Sitemap: https://jtvargas.github.io/factorx-website/sitemap-index.xml
+Sitemap: https://factorx.space/sitemap-index.xml
