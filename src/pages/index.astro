@@ -137,6 +137,14 @@ const seasons = [
 ].filter((season) => hasGameImage(`render-season-${season.key}`));
 const seasonFrames = [screens['screen-night'], screens['screen-winter']].filter((picture) => hasGameImage(picture.name));
 
+// In calendar order. Easter dresses the islands too, without a picture of its own here.
+const holidays = [
+  { key: 'halloween', label: 'Halloween', alt: 'Island rocket base on Halloween night: glowing jack-o’-lanterns and gravestones around the launch pad' },
+  { key: 'thanksgiving', label: 'Thanksgiving', alt: 'Island rocket base in fall at Thanksgiving: pumpkins, corn and harvest baskets among golden trees' },
+  { key: 'christmas', label: 'Christmas', alt: 'Island rocket base at dusk at Christmas: lit trees, presents and a snowman by the pad, and a gift box floating at sea' },
+  { key: 'new-year', label: 'New Year', alt: 'Fireworks bursting over an island launch pad on a snowy New Year’s night' },
+].filter((holiday) => hasGameImage(`render-holiday-${holiday.key}`));
+
 const gallery = Object.values(screens).filter((picture) => hasGameImage(picture.name));
 
 const faq = [
@@ -158,7 +166,11 @@ const faq = [
   },
   {
     q: 'Do the islands change with the seasons?',
-    a: 'Yes. The islands follow the real seasons and the time of day: blossom in spring, gold in fall, snow in winter, and night when it is night for you.',
+    a: 'Yes. The islands follow the real seasons and the time of day: blossom in spring, gold in fall, snow in winter, and night when it is night for you. They dress up for the holidays too.',
+  },
+  {
+    q: 'Are there holiday surprises?',
+    a: 'Yes. The islands dress up for Halloween, Thanksgiving, Christmas, New Year and Easter, and New Year launches end in fireworks. At Christmas a gift box sometimes floats by at sea: tap it to open it for coins.',
   },
   {
     q: 'Does my factory keep working when I close the app?',
@@ -310,7 +322,7 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
         <p class="section-line">The islands follow the real seasons and your own clock, day and night.</p>
       </div>
       <div class:list={['seasons-layout', { 'has-frames': seasonFrames.length > 0 }]}>
-        <div class="season-viewer reveal" data-seasons>
+        <div class="season-viewer reveal" data-seasons="seasons">
           <div class="season-stage">
             {seasons.length > 0 ? (
               seasons.map((season, index) => (
@@ -347,6 +359,38 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
           </div>
         )}
       </div>
+      {holidays.length > 0 && (
+        <div class="holidays">
+          <div class="holidays-head reveal">
+            <h3 id="holidays-title">Holidays, too.</h3>
+            <p class="section-line">The islands dress up for Halloween, Thanksgiving, Christmas, New Year and Easter, so the game feels new all year.</p>
+            <p class="section-line">At Christmas, keep an eye on the sea: now and then a gift box floats by. Tap it to open it for coins.</p>
+          </div>
+          <div class="season-viewer reveal" data-seasons="holidays">
+            <div class="season-stage">
+              {holidays.map((holiday, index) => (
+                <div class:list={['season-slide', { 'is-active': index === 0 }]} data-season={holiday.key}>
+                  <Shot
+                    name={`render-holiday-${holiday.key}`}
+                    alt={holiday.alt}
+                    widths={[640, 960, 1280, 1600]}
+                    sizes="(min-width: 1120px) 700px, (min-width: 1100px) 60vw, calc(100vw - 40px)"
+                  />
+                </div>
+              ))}
+            </div>
+            {holidays.length > 1 && (
+              <div class="season-toggles" role="group" aria-label="Choose a holiday">
+                {holidays.map((holiday, index) => (
+                  <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-season-button={holiday.key}>
+                    <span>{holiday.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 
@@ -410,10 +454,22 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
 <script>
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Seasons: crossfade on a toggle; slowly advance by themselves until the visitor touches one.
-  const viewer = document.querySelector<HTMLElement>('[data-seasons]');
-  const buttons = viewer ? [...viewer.querySelectorAll<HTMLButtonElement>('[data-season-button]')] : [];
-  if (viewer && buttons.length > 1) {
+  // Seasons and holidays: crossfade on a toggle; slowly advance by themselves until the visitor
+  // touches one. Each opens on what the islands show now (northern hemisphere).
+  const today = new Date();
+  const month = today.getMonth();
+  const opening: Record<string, string | undefined> = {
+    seasons: ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][month],
+    holidays:
+      month === 9 ? 'halloween'
+      : month === 10 ? 'thanksgiving'
+      : (month === 11 && today.getDate() >= 28) || (month === 0 && today.getDate() <= 5) ? 'new-year'
+      : month === 11 ? 'christmas'
+      : undefined,
+  };
+  document.querySelectorAll<HTMLElement>('[data-seasons]').forEach((viewer) => {
+    const buttons = [...viewer.querySelectorAll<HTMLButtonElement>('[data-season-button]')];
+    if (buttons.length < 2) return;
     const slides = [...viewer.querySelectorAll<HTMLElement>('[data-season]')];
     let current = 0;
     let timer: number | undefined;
@@ -434,10 +490,7 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
         show(index);
       }),
     );
-    // Open on the season it is now (northern hemisphere), as the islands themselves would.
-    const month = new Date().getMonth();
-    const now = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][month];
-    const start = buttons.findIndex((button) => button.dataset.seasonButton === now);
+    const start = buttons.findIndex((button) => button.dataset.seasonButton === opening[viewer.dataset.seasons ?? '']);
     show(start === -1 ? 0 : start);
     if (!reduced) {
       const advance = () => show((current + 1) % buttons.length);
@@ -456,7 +509,7 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
       viewer.addEventListener('keydown', () => (viewer.dataset.touched = 'true'));
       buttons.forEach((button) => button.addEventListener('click', () => (viewer.dataset.touched = 'true')));
     }
-  }
+  });
 
   // Gallery: arrows on desktop, and a mouse can drag the strip as a finger does.
   const track = document.querySelector<HTMLElement>('[data-gallery]');

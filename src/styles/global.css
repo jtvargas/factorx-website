@@ -460,6 +460,10 @@ ul { margin: 0; padding: 0; }
 .season-frames { display: flex; gap: 1.5rem; }
 .season-frames .phone-figure { width: 170px; }
 
+/* Holidays: a few words beside the same viewer, one render for each holiday. */
+.holidays { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; margin-top: clamp(4.5rem, 9vw, 8rem); }
+.holidays-head .section-line + .section-line { margin-top: 1rem; }
+
 /* Gallery: a scroll-snapped strip of phones. */
 .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 .gallery-controls { display: flex; gap: 0.6rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
@@ -603,6 +607,7 @@ ul { margin: 0; padding: 0; }
   .stats li:nth-child(n + 4) { border-top: 1px solid var(--line); }
   .seasons-layout.has-frames { grid-template-columns: 1fr; }
   .season-frames { justify-content: center; }
+  .holidays { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -649,6 +654,7 @@ ul { margin: 0; padding: 0; }
   .media-duo .phone-figure { width: 46%; }
   .season-toggles button { font-size: 0.64rem; letter-spacing: 0.14em; }
   .season-frames .phone-figure { width: min(42vw, 170px); }
+  .holidays .season-toggles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-controls { display: none; }
   .arrow { width: 44px; height: 44px; }
 }
