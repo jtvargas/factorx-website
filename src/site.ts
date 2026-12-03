@@ -4,6 +4,7 @@ export const site = {
   author: 'Jonathan Taveras',
   source: 'https://github.com/jtvargas/factorx-website',
   issues: 'https://github.com/jtvargas/factorx-website/issues',
+  email: 'hello@factorx.space',
 } as const;
 
 /**

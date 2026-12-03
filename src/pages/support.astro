@@ -50,11 +50,12 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Reporting a bug</h2>
     <p>
-      In the beta, the quickest way is TestFlight’s own feedback: take a screenshot
-      in the game and choose to share it as beta feedback, or use Send Beta Feedback
-      in the TestFlight app. You can also open a{' '}
-      <a href={site.issues}>public issue on the website’s repository</a> with your
-      device, its iOS version, the steps you took and what you expected.
+      Shake your device in the game and choose Report, or write to{' '}
+      <a href={`mailto:${site.email}`}>{site.email}</a>. In the beta, TestFlight’s
+      own feedback works too: take a screenshot in the game and choose to share it as
+      beta feedback, or use Send Beta Feedback in the TestFlight app. You can also
+      open a <a href={site.issues}>public issue on the website’s repository</a> with
+      your device, its iOS version, the steps you took and what you expected.
     </p>
     <div class="notice">
       <p>

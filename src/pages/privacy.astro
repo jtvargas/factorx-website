@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
   <article class="prose">
     <p class="eyebrow">FactorX · Privacy</p>
     <h1>Privacy, plainly.</h1>
-    <p class="date telemetry">Effective <time datetime="2026-12-02">2 December 2026</time></p>
+    <p class="date telemetry">Effective <time datetime="2026-12-03">3 December 2026</time></p>
     <p class="lead">
       FactorX shows no ads, has no analytics and does not track you. Nothing about
       you is sold. There is no account, and the game never asks for your real name,
@@ -99,6 +99,17 @@ const base = import.meta.env.BASE_URL;
       each request. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.
     </p>
 
+    <h2>Email</h2>
+    <p>
+      If you write to <a href={`mailto:${site.email}`}>{site.email}</a> (shaking the
+      device in the game offers to), the developer receives your email address, what
+      you write and anything you attach. A message started from the game also lists
+      the app version, the iOS version and the device model, which you can see and
+      remove before sending. Cloudflare forwards the message to the developer’s
+      mailbox at Microsoft Outlook. It is used only to answer you and to fix the game,
+      and is never shared or sold.
+    </p>
+
     <h2>Children</h2>
     <p>
       FactorX does not knowingly collect personal information from anyone,
@@ -121,7 +132,8 @@ const base = import.meta.env.BASE_URL;
 
     <h2>Questions</h2>
     <p>
-      Ask in the <a href={site.issues}>public issues of the website’s repository</a>.
+      Write to <a href={`mailto:${site.email}`}>{site.email}</a>, or ask in the{' '}
+      <a href={site.issues}>public issues of the website’s repository</a>.
       Posting is voluntary. Issues are public: anyone can see your post and your
       public GitHub account information. GitHub operates this service under its own
       privacy statement linked above.
