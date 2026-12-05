@@ -5,7 +5,7 @@ import '../styles/global.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Wordmark from '../components/Wordmark.astro';
-import { betaUrl, site } from '../site';
+import { appStoreUrl, site } from '../site';
 
 interface Props {
   title: string;
@@ -29,6 +29,7 @@ const current = (page: string) => (path === `${base}${page}` ? 'page' : undefine
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
+    <meta name="apple-itunes-app" content="app-id=6834617634" />
     <meta name="referrer" content="no-referrer" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -73,7 +74,7 @@ const current = (page: string) => (path === `${base}${page}` ? 'page' : undefine
           <a href={`${base}#features`}>Features</a>
           <a href={`${base}#seasons`}>Seasons</a>
           <a href={`${base}#faq`}>FAQ</a>
-          {betaUrl && <a class="button button-outline header-cta" href={betaUrl}>Join the beta</a>}
+          <a class="button button-outline header-cta" href={appStoreUrl}>Download</a>
         </nav>
       </div>
     </header>

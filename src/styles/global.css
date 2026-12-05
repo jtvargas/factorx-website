@@ -243,7 +243,7 @@ ul { margin: 0; padding: 0; }
 .button-ghost span { transition: transform 0.3s var(--ease-out); }
 .button-ghost:hover span { transform: translateY(3px); }
 
-/* Beta badge with a pulsing dot. */
+/* Status badge with a pulsing dot. */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -265,6 +265,12 @@ ul { margin: 0; padding: 0; }
 .pulse { position: relative; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: pulse 2s var(--ease-out) infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3.4); opacity: 0; } }
+
+/* Apple's App Store badge: its artwork untouched, sized by height. */
+.store-badge { display: inline-flex; border-radius: 9px; transition: transform 0.2s var(--ease-pop), box-shadow 0.3s var(--ease-out); }
+.store-badge img { display: block; width: auto; height: 54px; }
+.store-badge:hover { box-shadow: 0 0 40px -6px var(--accent-glow); }
+.store-badge:active { transform: scale(0.97); }
 
 /* Hero. */
 .hero {
@@ -308,7 +314,7 @@ ul { margin: 0; padding: 0; }
   color: var(--soft);
 }
 .hero-line { max-width: 31rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--text); margin-bottom: 2.2rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-bottom: 2rem; }
 .hero-platforms { margin: 0; }
 .scroll-cue {
   position: absolute;
@@ -626,9 +632,8 @@ ul { margin: 0; padding: 0; }
   :root { --header-h: 60px; }
   .wordmark-glyph { width: 18px; height: 18px; }
   .wordmark-name { font-size: 0.92rem; }
-  .header-nav { gap: 1rem; }
-  .header-nav a:not(.button) { font-size: 0.64rem; letter-spacing: 0.16em; }
-  .header-cta { display: none; }
+  .header-nav a:not(.button) { display: none; }
+  .header-cta { min-height: 34px; padding: 0.45rem 0.85rem; font-size: 0.64rem; letter-spacing: 0.16em; }
   .hero { align-items: flex-start; }
   .hero-inner { min-height: max(100svh, 640px); display: flex; flex-direction: column; padding-block: calc(var(--header-h) + 2rem) 3rem; }
   .hero-actions { margin-top: auto; margin-bottom: 0; }

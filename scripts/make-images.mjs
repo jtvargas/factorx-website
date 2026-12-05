@@ -44,7 +44,7 @@ async function social() {
   const height = 630;
   const name = textPath('FACTORX', { size: 112, weight: 720, width: 125, tracking: -1 });
   const descriptor = textPath('ROCKET FACTORY', { size: 22, weight: 600, width: 125, tracking: 11 });
-  const beta = textPath('NOW IN BETA · TESTFLIGHT', { size: 15, weight: 600, width: 112, tracking: 4.5 });
+  const status = textPath('NOW ON THE APP STORE', { size: 15, weight: 600, width: 112, tracking: 4.5 });
   const left = 72;
   const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
     <defs>
@@ -62,9 +62,9 @@ async function social() {
     <rect width="${width}" height="${height}" fill="url(#side)"/>
     <rect width="${width}" height="${height}" fill="url(#floor)"/>
     <g transform="translate(${left} 170)">
-      <rect x="0" y="0" width="${beta.width + 62}" height="38" rx="19" fill="#05070b" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.25"/>
+      <rect x="0" y="0" width="${status.width + 62}" height="38" rx="19" fill="#05070b" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.25"/>
       <circle cx="22" cy="19" r="4" fill="#ff8a3d"/>
-      <path transform="translate(40 26)" fill="#f2f4f7" d="${beta.d}"/>
+      <path transform="translate(40 26)" fill="#f2f4f7" d="${status.d}"/>
     </g>
     <path transform="translate(${left - 4} 360)" fill="#f2f4f7" d="${name.d}"/>
     <path transform="translate(${left} 414)" fill="#c3c9d3" d="${descriptor.d}"/>

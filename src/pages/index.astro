@@ -1,18 +1,19 @@
 ---
 import { getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
 import HeroPicture from '../components/HeroPicture.astro';
 import Phone from '../components/Phone.astro';
 import Shot from '../components/Shot.astro';
 import { gameImage, hasGameImage } from '../lib/game-images';
-import { betaUrl, site } from '../site';
+import { appStoreUrl, site } from '../site';
 
 const base = import.meta.env.BASE_URL;
 const home = new URL(base, Astro.site).href;
 
 const title = 'FactorX — Rocket Factory Game for iPhone & iPad';
 const description =
-  'FactorX is a minimalist rocket factory game for iPhone and iPad. Build boosters, stack rockets on island pads, launch to the Moon and Mars, and climb the leaderboard. Now in beta on TestFlight.';
+  'FactorX is a minimalist rocket factory game for iPhone and iPad. Build boosters, stack rockets on island pads, launch to the Moon and Mars, and climb the leaderboard. Now on the App Store.';
 
 type Picture = { name: string; alt: string };
 
@@ -154,7 +155,8 @@ const faq = [
   },
   {
     q: 'Is FactorX available?',
-    a: 'FactorX is in beta on TestFlight for iPhone and iPad (iOS 26 or later). A public release is on its way.',
+    a: 'Yes. FactorX is on the App Store for iPhone and iPad (iOS 26 or later).',
+    link: { href: appStoreUrl, label: 'Download it on the App Store' },
   },
   {
     q: 'Which devices does it run on?',
@@ -203,6 +205,7 @@ const schema = [
     alternateName: 'FactorX: Rocket Factory',
     description,
     url: home,
+    installUrl: appStoreUrl,
     image: new URL(`${base}social.jpg`, Astro.site).href,
     screenshot: screenshotUrls,
     operatingSystem: 'iOS 26 or later',
@@ -238,14 +241,14 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="shell hero-inner">
-      <p class="badge rise" style="--i: 0"><span class="pulse" aria-hidden="true"></span>Now in beta · TestFlight</p>
+      <p class="badge rise" style="--i: 0"><span class="pulse" aria-hidden="true"></span>Now on the App Store</p>
       <h1 id="hero-title" class="hero-title rise" style="--i: 1">
         <span class="hero-name">FactorX</span>
         <span class="hero-descriptor">Rocket Factory</span>
       </h1>
       <p class="hero-line rise" style="--i: 2">Build rockets. Launch missions. Climb the board.</p>
       <div class="hero-actions rise" style="--i: 3">
-        {betaUrl && <a class="button button-primary" href={betaUrl}>Join the beta</a>}
+        <AppStoreBadge />
         <a class="button button-ghost" href="#mission">See the mission <span aria-hidden="true">↓</span></a>
       </div>
       <p class="telemetry hero-platforms rise" style="--i: 4">iPhone · iPad · iOS 26+</p>
@@ -444,8 +447,7 @@ const phoneSizes = '(min-width: 960px) 240px, 40vw';
       <Shot name="app-icon" alt="The FactorX app icon: a line-drawn rocket on a sunset sky" widths={[96, 192, 288]} sizes="96px" class="launch-icon" />
       <p class="eyebrow">T-minus 00:00:10</p>
       <h2 id="launch-title">Ready for launch</h2>
-      <p class="badge"><span class="pulse" aria-hidden="true"></span>Now in beta on TestFlight</p>
-      {betaUrl && <a class="button button-primary" href={betaUrl}>Join the beta</a>}
+      <AppStoreBadge />
       <p class="telemetry">iPhone · iPad · iOS 26 or later</p>
     </div>
   </section>

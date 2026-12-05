@@ -7,8 +7,5 @@ export const site = {
   email: 'hello@factorx.space',
 } as const;
 
-/**
- * The public TestFlight link. Empty until there is one: while it is empty no beta button
- * is shown anywhere, and the site only says that FactorX is in beta on TestFlight.
- */
-export const betaUrl = '';
+/** FactorX on the App Store, tagged so App Store Connect credits downloads to this website. */
+export const appStoreUrl = 'https://apps.apple.com/app/apple-store/id6834617634?pt=118771501&ct=website-factorx&mt=8';
